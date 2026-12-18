@@ -1,5 +1,26 @@
 [
   {
+    "id": "anilist-211258",
+    "category": "score",
+    "work_title": "アラフォー賢者の異世界生活日記",
+    "track_title": null,
+    "artist": null,
+    "year": 2027,
+    "release_date": "2027-01-04",
+    "roles": [
+      "Music"
+    ],
+    "credit_note": "TVアニメの劇伴音楽を担当（音楽：yamazo）。2027年1月4日（月）より放送開始。",
+    "official_url": "https://arafo-kenja.com/",
+    "apple_music": "",
+    "spotify": "",
+    "youtube": "https://www.youtube.com/watch?v=FKMTWu5Lzok",
+    "featured": false,
+    "image": "https://arafo-kenja.com/core_sys/images/news/00000015/block/00000028/00000007.jpg?1796372785",
+    "source_url": "https://arafo-kenja.com/staffcast/",
+    "date_source_url": "https://arafo-kenja.com/onair/index.html"
+  },
+  {
     "id": "verified-song-nest-camp",
     "category": "song",
     "work_title": null,
