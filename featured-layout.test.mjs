@@ -11,7 +11,13 @@ test('Haikara supplied key visual replaces score imagery, not soundtrack artwork
  const ost=works.find(w=>w.id==='soundtrack-haikara-ost');
  assert.equal(ost.image,'');
  assert.equal(releases.find(r=>r.id===ost.release_id).artwork.src,'assets/covers/manual-soundtrack-haikara-ost.jpg');
- assert.equal(works.filter(w=>w.featured).length,4);
+ assert.equal(score.featured,true);
+});
+test('adding a featured project preserves the existing selections',()=>{
+ const featuredIds=new Set(works.filter(w=>w.featured).map(w=>w.id));
+ for(const id of ['anilist-177761','anilist-188138','anilist-179838','anilist-165855']){
+  assert.ok(featuredIds.has(id),`Missing featured work: ${id}`);
+ }
 });
 test('featured introduction uses bounded compact artwork and responsive widths',()=>{
  const css=fs.readFileSync('styles.css','utf8');
