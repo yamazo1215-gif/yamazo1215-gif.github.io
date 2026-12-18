@@ -20,7 +20,32 @@ test('soundtrack releases are separate from their preserved score projects',()=>
   assert.equal(new Set(album.release_editions.map(e => [e.format,e.title,e.release_date,e.catalog_number].join('|'))).size, album.release_editions.length);
   for (const edition of album.release_editions) { assert.ok(edition.format); assert.ok(edition.url?.startsWith('https://')); }
  }
- assert.equal(works.filter(w=>w.category==='score').length,22);
+ const scoreIds=new Set(works.filter(w=>w.category==='score').map(w=>w.id));
+ // Protect the existing credit archive without blocking new score entries.
+ for (const id of [
+  'anilist-177761',
+  'anilist-188138',
+  'anilist-179838',
+  'anilist-165855',
+  'seed-anime-4',
+  'seed-anime-5',
+  'seed-anime-6',
+  'yamada-anime-0',
+  'anilist-105928',
+  'seed-anime-7',
+  'seed-anime-8',
+  'anilist-100133',
+  'anilist-98238',
+  'seed-anime-10',
+  'seed-anime-11',
+  'seed-anime-12',
+  'seed-anime-13',
+  'anilist-21321',
+  'seed-anime-14',
+  'yamada-anime-4',
+  'seed-anime-15',
+  'score-diamond-no-ace-first',
+ ]) assert.ok(scoreIds.has(id), `Missing existing score: ${id}`);
  assert.ok(works.filter(w=>w.category==='score').every(w=>w.credit_note.startsWith('劇伴音楽')));
 });
 test('Room Mate artwork catalog follows the score project rather than song',()=>{
